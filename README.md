@@ -6,6 +6,10 @@ Created by notxchirag__ (discord)
 
 https://guns.lol/notxchirag_ (Visit)
 
+To Download--
+
+Click on the latest Release then download the Source Code zip
+
 Apply Process is very simple 
 
 https://youtu.be/MlFp7MU1eD8?si=cAkqDxQtHIqjTMqU (Follow this video for apply process WARNING- The Video is not mine) 
