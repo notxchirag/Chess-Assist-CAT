@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fraxions Client</title><style>
+:root{--bg:#13151b;--card:#1b1e26;--line:rgba(255,255,255,.08);--tx:#e8eaf0;--mu:#9aa1b2;--ac:#3ddc84;--l:#ebdcc0;--d:#b58863}*{box-sizing:border-box}
+body{margin:0;width:408px;background:var(--bg);color:var(--tx);font:13px/1.35 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:14px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+button,select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer;transition:background .15s}button:hover,select:hover{background:#242833}
+select{flex:1;min-width:0}.ib{width:34px;padding:7px 0;text-align:center}
+#board{position:relative;width:346px;height:346px;flex:none;display:grid;grid-template-columns:repeat(8,1fr);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:32px}.l{background:var(--l)}.d{background:var(--d)}.last::before{content:"";position:absolute;inset:0;background:#ffe36655}
+.pc{z-index:2;line-height:1}.pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}.pc.b{color:#15171c;text-shadow:0 0 1px #fff8}
+svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.nav{display:flex;gap:6px;align-items:center;margin-bottom:10px}.nav .sp{flex:1}#ev{display:flex;gap:8px;align-items:center}
+.chip{padding:3px 9px;border-radius:20px;font-weight:650;background:rgba(255,255,255,.07)}.chip.pos{color:#7be0a5}.chip.neg{color:#ff8f8f}.chip.sac{background:rgba(38,208,206,.15);color:#4fe3e0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:10px}
+.seg button{border:0;background:none;color:var(--mu);font-weight:550;border-radius:9px}.seg button.on{background:#2c8a57;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.rv{display:flex;gap:10px;align-items:center}.rv label{color:var(--mu);white-space:nowrap}.rv input{flex:1;accent-color:var(--ac)}.rv b{min-width:28px}
+.prog{height:4px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+#gr{width:100%;height:54px;display:block;cursor:pointer}
+#mv{max-height:160px;overflow:auto;display:grid;grid-template-columns:30px 1fr 1fr;gap:2px 4px}#mv span{padding:3px 7px;border-radius:7px;cursor:pointer;font-size:12px}#mv span:hover{background:rgba(255,255,255,.06)}#mv .cur{background:#2d3a52}#mv .n{color:var(--mu);cursor:default}.tag{display:inline-flex;vertical-align:-2px;margin-left:5px}.bg{position:absolute;top:2px;right:2px;z-index:4;display:flex;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.bd{display:block}
+
+.sq.flash::after{content:"";position:absolute;inset:0;background:var(--c);z-index:1;animation:flash .9s ease-out forwards;pointer-events:none}
+.bg.anim .bd{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}.bg.anim.brilliant .bd{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both,glow 1.3s ease-out}
+.bg.anim::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:ring .75s ease-out forwards;pointer-events:none}
+.sk{position:absolute;left:50%;top:50%;width:9px;height:9px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none;animation:spk .75s ease-out var(--d) forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg);opacity:0}55%{transform:scale(1.4) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes ring{0%{transform:scale(.7);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+@keyframes flash{0%{opacity:.65}100%{opacity:0}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 transparent)}35%{filter:drop-shadow(0 0 9px var(--c))}}
+@keyframes spk{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}35%{opacity:1;transform:translate(calc(-50% + var(--x)*.7),calc(-50% + var(--y)*.7)) scale(1.25)}100%{opacity:0;transform:translate(calc(-50% + var(--x)*1.5),calc(-50% + var(--y)*1.5)) scale(0) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.bg.anim *,.bg.anim::after,.sq.flash::after{animation:none!important}}
+
+.bw{display:flex;gap:8px;margin-bottom:10px}#bar{position:relative;width:26px;height:346px;flex:none;border-radius:10px;overflow:hidden;background:#2a2d36;display:flex;flex-direction:column-reverse;border:1px solid var(--line)}
+#bar .w{width:100%;height:50%;background:linear-gradient(90deg,#f7f7f7,#d6d9df);transition:height .55s cubic-bezier(.3,.8,.3,1)}#bar span{position:absolute;left:0;right:0;text-align:center;font-size:9px;font-weight:800;letter-spacing:-.2px}
+.exh{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:600}.ex p{margin:0 0 5px;color:#c9cfdb}.ex .mu{color:var(--mu)}.ex hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+#none{color:var(--mu);padding:24px 6px;line-height:1.55}
+</style></head><body>
+<div class="row"><select id="gs"></select><button class="ib" id="del" title="Delete game">&#128465;</button></div>
+<div id="none">No games yet. Play a Chess.com puzzle or computer game and it will be recorded here.</div>
+<div id="main" style="display:none"><div class="bw"><div id="bar"><div class="w" id="barw"></div><span id="barl"></span></div><div id="board"></div></div>
+<div class="nav"><button class="ib" id="b0">&#9198;</button><button class="ib" id="b1">&#9664;</button><button class="ib" id="b2">&#9654;</button><button class="ib" id="b3">&#9197;</button><button id="fl">Flip</button><span class="sp"></span><span id="ev"></span></div>
+<div class="card ex" id="ex"></div>
+<div class="seg modes"><button data-m="tal">Tal</button><button data-m="magnus">Carlsen</button><button data-m="fischer">Fischer</button></div>
+<div class="card"><svg id="gr" viewBox="0 0 300 50" preserveAspectRatio="none"></svg></div>
+<div class="card"><div class="rv"><button id="an">Analyze game</button><label>Time / move</label><input id="ms" type="range" min="1" max="5" step="0.5" value="3"><b id="mt">3.0s</b></div><div class="prog"><i id="pg"></i></div><div id="pt" style="color:var(--mu);margin-top:6px;min-height:16px"></div></div>
+<div class="card"><div id="mv"></div></div></div>
+<script src="shared.js"></script><script src="popup.js"></script></body></html>
