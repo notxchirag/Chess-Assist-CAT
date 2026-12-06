@@ -18,3 +18,7 @@ https://youtu.be/MlFp7MU1eD8?si=cAkqDxQtHIqjTMqU (Follow this video for apply pr
 
 Open CAT Assist-Client as the extension
 
+Results--
+
+<img width="1433" height="824" alt="Screenshot 2026-12-06 172828" src="https://github.com/user-attachments/assets/d5e99117-6c44-4166-9eba-842bf2d8b008" />
+
